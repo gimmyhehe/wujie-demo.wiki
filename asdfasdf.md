@@ -1,21 +1,40 @@
 ```
-    "github": "esno ./src/github-stat.ts",
-    "octokit": "^4.0.2"
-```
+{
+  "name": "@opentiny/automate",
+  "version": "1.0.0",
+  "description": "",
+  "main": "./src/index.ts",
+  "type": "module",
+  "scripts": {
+    "start": "esno ./src/index.ts",
+    "scan": "esno ./src/demos-scan.ts",
+    "// ---------- 给文档组件加上Tiny前缀 ----------": "",
+    "doc-prefix": "esno ./src/doc-prefix.ts",
+    "diff": "esno ./src/aui-diff.ts",
+    "add-dep": "esno ./src/add-dependencies.ts",
+    "auto-build-pub": "esno ./src/publish/index.ts"
+  },
+  "dependencies": {
+    "esno": "^4.7.0",
+    "fast-glob": "^3.2.12",
+    "fs-extra": "^11.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.5",
+    "lodash-es": "^4.17.21",
+    "sheetjs-style": "^0.15.8",
+    "commander": "^10.0.0",
+    "semver": "^7.3.8",
+    "chalk": "2.4.2",
+    "@babel/parser": "^7.18.13",
+    "@babel/traverse": "^7.18.13",
+    "@babel/generator": "^7.18.13",
+    "@babel/template": "^7.18.13",
+    "@vue/compiler-sfc": "^3.4.21"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
 
-```
-import { Octokit } from 'octokit'
-
-const octokit = new Octokit({
-  auth: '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'
-})
-
-octokit
-  .request('GET /repos/{owner}/{repo}/issues', {
-    owner: 'opentiny',
-    repo: 'tiny-vue'
-  })
-  .then((res) => {
-    fs.writeFileSync('./github-stat.json', JSON.stringify(res, null, 2) + '\n')
-  })
 ```
