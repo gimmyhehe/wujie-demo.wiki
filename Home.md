@@ -1,19 +1,21 @@
-const https = require('https');
-const fs = require('fs');
+```
+      if (this.popperJS) {
+        this.popperJS.destroy()
+        this.popperJS = null
+      }
+      if (this.visible) {
+        this.$nextTick(() => {
+          const { targetElemParentTr, id } = this.filterStore
+          const reference = targetElemParentTr && targetElemParentTr.querySelector(`svg.tiny-grid-filter__btn.${id}`)
+          const popper = this.$el
 
-var url = 'https://www.baidu.com/img/bd_logo1.png';
+          popper.style.zIndex = PopupManager.nextZIndex()
 
-https.get(url, (res) => {
-
-    var imgData = "";
-    res.setEncoding("binary");  // 下载图片需要设置为 binary, 否则图片会打不开
-
-    res.on('data', (chunk) => {
-       imgData+=chunk;
-    });
-
-    res.on('end', () => {
-        fs.writeFileSync("./download.png", imgData, "binary");
-        console.log('ok');
-    });
-});
+          this.popperJS = new PopperJS(reference, popper, {
+            placement: 'bottom-end',
+            gpuAcceleration: false
+          })
+          popper.style.display = 'block'
+        })
+      }
+```
