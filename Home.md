@@ -1,3 +1,4 @@
+```
 <svg width="80.000000" height="80.000000" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 	<desc>
 			Created with Pixso.
@@ -21,3 +22,4 @@
 		<path id="路径备份" d="M23.44 8.64C23.68 8.5 23.98 8.56 24.1 8.77L27.18 14.11C27.3 14.32 27.21 14.6 26.97 14.74C26.73 14.88 26.43 14.82 26.31 14.61L23.23 9.27C23.11 9.06 23.2 8.78 23.44 8.64Z" fill="#808080" fill-opacity="1.000000" fill-rule="nonzero"/>
 	</g>
 </svg>
+```
