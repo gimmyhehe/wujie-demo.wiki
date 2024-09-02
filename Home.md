@@ -21,16 +21,16 @@ const delStatic = () => {
   let config
   return {
     name: 'inline-plugin-del-static',
+    apply: 'build',
     configResolved(_config) {
       config = _config
     },
     async writeBundle() {
       const targetPath = path.join(config.build.outDir, '@demos')
-      const files = await fg(['**/*.spec.js', '**/*.spec.ts', 'overviewimage/**'], {
+      const files = await fg(['**/*.spec.js', '**/*.spec.ts'], {
         dot: true,
         cwd: targetPath
       })
-      console.log(files.length)
       files.forEach((filename) => {
         const filePath = path.join(targetPath, filename)
         fs.unlink(filePath)
@@ -107,9 +107,9 @@ export default defineConfig((config) => {
     build: {
       rollupOptions: {
         input: {
-          index: path.resolve(__dirname, './index.html')
+          index: path.resolve(__dirname, './index.html'),
           // design-server中添加一个专门路由指向 playground.html
-          // playground: path.resolve(__dirname, './playground.html')
+          playground: path.resolve(__dirname, './playground.html')
         }
       }
     },
