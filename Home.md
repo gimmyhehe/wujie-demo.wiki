@@ -25,7 +25,7 @@ const delStatic = () => {
     configResolved(_config) {
       config = _config
     },
-    async writeBundle() {
+    async closeBundle() {
       const targetPath = path.join(config.build.outDir, '@demos')
       const files = await fg(['**/*.spec.js', '**/*.spec.ts'], {
         dot: true,
